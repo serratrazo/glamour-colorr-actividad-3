@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Glamour & Color</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="images/logo-monse.png" alt="Logo de Glamour & Color" class="logo-cuadrado">
+  </div>
+  <h1>Glamour & Color</h1>
+  <p>Somos una tienda de cosméticos dedicada a resaltar la belleza con productos de calidad.</p>
+  <p><strong>Misión:</strong> Ofrecer cosméticos accesibles y de alta calidad que inspiren confianza.</p>
+  <p><strong>Visión:</strong> Ser la tienda líder en maquillaje en línea, reconocida por innovación y estilo.</p>
+  <div class="header-actions">
+    <span class="user-greeting">Hola, <strong>Monse</strong></span>
+    <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Cerrar Sesión</button>
+  </div>
+</header>
+
+<main>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="login-container">
+    <div class="logo">
+      <span>🔐</span>
+    </div>
+    
+    <h1>Bienvenido</h1>
+    <p>Inicia sesión en tu cuenta</p>
+    
+    <div class="buttons">
+      <button class="btn-secondary" onclick="loginWithGoogle()">
+        🌐 Google
+      </button>
+      <button class="btn-secondary" onclick="loginWithFacebook()">
+        📘 Facebook
+      </button>
+    </div>
+
+    <div class="separador">o continúa con email</div>
+    
+    <div class="success-message" id="successMessage">
+      ✓ ¡Inicio de sesión exitoso!
+    </div>
+    
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <label for="email">Correo electrónico</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        placeholder="tu@email.com" 
+        required
+      >
+      <div class="error-mensaje" id="emailError">
+        ⚠️ Por favor ingresa un email válido
+      </div>
+      
+      <label for="password">Contraseña</label>
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        placeholder="••••••••" 
+        required
+      >
+      <div class="error-mensaje" id="passwordError">
+        ⚠️ La contraseña debe tener al menos 6 caracteres
+      </div>
+      
+      <button type="submit" class="btn-primary">
+        Iniciar Sesión
+      </button>
+    </form>
+    
+    <a href="#" class="help-link" onclick="showHelp(event)">
+      ¿Necesitas ayuda para iniciar sesión?
+    </a>
+  </div>
+</section>
+
+<!-- BIBLIOTECA DE MAQUILLAJE -->
+<section id="biblioteca-maquillaje">
+  <div class="biblioteca-header">
+    <h2>💄 Mi Colección de Maquillaje</h2>
+  </div>
+
+  <!-- Formulario para agregar productos -->
+  <div class="agregar-producto-section">
+    <h3>➕ Agregar Nuevo Producto</h3>
+    
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="inputNombreProducto">Nombre del producto *</label>
+        <input 
+          type="text" 
+          id="inputNombreProducto" 
+          placeholder="Ej: Labial Mate Ruby"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="inputMarca">Marca *</label>
+        <input 
+          type="text" 
+          id="inputMarca" 
+          placeholder="Ej: MAC Cosmetics"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="inputEstadoProducto">Estado</label>
+        <select id="inputEstadoProducto">
+          <option value="Sin usar">Sin usar</option>
+          <option value="En uso">En uso</option>
+          <option value="Terminado">Terminado</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="inputCalificacion">Calificación (0-10)</label>
+        <input 
+          type="number" 
+          id="inputCalificacion" 
+          min="0" 
+          max="10" 
+          step="0.5"
+          placeholder="9.5"
+        >
+      </div>
+    </div>
+
+    <button id="btnAgregarProductoNuevo" class="btn-agregar-producto">
+      Agregar a mi Colección
+    </button>
+    
+    <p id="mensajeErrorProducto" class="error-mensaje"></p>
+  </div>
+
+  <!-- Mensaje de éxito -->
+  <div id="mensajeExitoProducto" class="mensaje-exito">
+    ✓ Producto eliminado exitosamente
+  </div>
+
+  <!-- Lista de productos -->
+  <div class="biblioteca-productos">
+    <h3>💅 Mi Colección (<span id="totalProductosColeccion">0</span> productos)</h3>
+    <div id="listaProductosColeccion" class="productos-grid">
+      <!-- Los productos se agregarán aquí dinámicamente -->
+    </div>
+  </div>
+
+  <!-- Botón para agregar más -->
+  <div class="agregar-nuevo-section">
+    <button class="btn-agregar-nuevo" onclick="scrollToForm()">
+      ➕💄 Agregar Nuevo Producto
+    </button>
+    <p id="mensajeExitoAgregar" class="mensaje-exito-agregar">
+      ✓ Producto agregado exitosamente
+    </p>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos">
+  <h2>Proyectos destacados</h2>
+
+  <article>
+    <h3 class="titulo-morado">Línea de Labiales "Color Vivo"</h3>
+    <p>Una colección de tonos vibrantes y duraderos para cada ocasión.</p>
+    <img src="images/labial.jpg" alt="Labial" class="img-hover">
+    <a href="#" class="link-morado">Ver más</a>
+  </article>
+
+  <article>
+    <h3 class="titulo-morado">Campaña "Belleza Natural"</h3>
+    <p>Promovemos productos libres de crueldad animal y amigables con el medio ambiente.</p>
+    <img src="images/campania.jpg" alt="Campaña" class="img-hover">
+    <a href="#" class="link-morado">Descubre la campaña</a>
+  </article>
+
+  <article>
+    <h3 class="titulo-morado">Curso de Maquillaje Online</h3>
+    <p>Capacitación virtual para aprender técnicas profesionales de maquillaje.</p>
+    <img src="images/curso.jpg" alt="Curso" class="img-hover">
+    <a href="#" class="link-morado">Inscríbete aquí</a>
+  </article>
+</section>
+
+<!-- PRODUCTOS (VERSIÓN ORIGINAL) -->
+<section id="productos">
+  <h2>Mi colección de maquillaje</h2>
+
+  <input type="text" id="inputProducto" placeholder="Escribe un producto">
+
+  <select id="inputCategoria">
+    <option value="Labiales">Labiales</option>
+    <option value="Sombras">Sombras</option>
+    <option value="Bases">Bases</option>
+    <option value="Accesorios">Accesorios</option>
+    <option value="General">General</option>
+  </select>
+
+  <button id="btnAgregar">Agregar producto</button>
+  <button id="btnFavoritos">Mostrar favoritos</button>
+  <button id="btnTema">🌙 Modo oscuro</button>
+
+  <p id="mensajeError" class="error-mensaje"></p>
+  <p id="contador"></p>
+
+  <ul id="listaProductos">
+    <li>
+      <span class="nombre-morado">Brochas (General) 🌟</span>
+      <div class="acciones">
+        <button class="editar">✏️</button>
+        <button class="favorito">❤️</button>
+        <button class="eliminar">🗑️</button>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <h2>Contacto</h2>
+
+  <form id="formContacto" novalidate>
+    <label>Nombre completo *</label>
+    <input type="text" required minlength="3">
+    <span class="error-grande">⚠ Este campo es obligatorio</span>
+
+    <label>Correo electrónico *</label>
+    <input type="email" required>
+    <span class="error-grande">⚠ Debe contener un @ válido</span>
+
+    <label>Mensaje *</label>
+    <textarea rows="5" required minlength="10"></textarea>
+    <span class="error-grande">⚠ Este campo es obligatorio</span>
+
+    <button type="submit">Enviar</button>
+  </form>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Síguenos en redes sociales:</p>
+  <ul>
+    <li><img src="images/facebook.jpg" alt="Facebook"></li>
+    <li><img src="images/instagram.jpg" alt="Instagram"></li>
+    <li><img src="images/tiktok.jpg" alt="TikTok"></li>
+  </ul>
+  <p>© 2026 Glamour & Color - Todos los derechos reservados</p>
+</footer>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+
+<script>
+// FUNCIONES DE LOGIN
+function handleLogin(event) {
+  event.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  
+  let isValid = true;
+  
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailError = document.getElementById('emailError');
+  if (!emailRegex.test(email)) {
+    emailError.style.display = 'block';
+    isValid = false;
+  } else {
+    emailError.style.display = 'none';
+  }
+  
+  const passwordError = document.getElementById('passwordError');
+  if (password.length < 6) {
+    passwordError.style.display = 'block';
+    isValid = false;
+  } else {
+    passwordError.style.display = 'none';
+  }
+  
+  if (isValid) {
+    const successMsg = document.getElementById('successMessage');
+    successMsg.style.display = 'block';
+    
+    console.log('Datos de login:', { email, password });
+    
+    setTimeout(() => {
+      alert('¡Inicio de sesión exitoso! Bienvenido a Glamour & Color');
+      successMsg.style.display = 'none';
+    }, 1500);
+  }
+  
+  return false;
+}
+
+function loginWithGoogle() {
+  alert('Iniciando sesión con Google...\n(Funcionalidad próximamente)');
+}
+
+function loginWithFacebook() {
+  alert('Iniciando sesión con Facebook...\n(Funcionalidad próximamente)');
+}
+
+function showHelp(event) {
+  event.preventDefault();
+  alert('¿Necesitas ayuda?\n\n📧 Email: soporte@glamourandcolor.com\n📞 Teléfono: 1-800-GLAMOUR\n💬 Chat en vivo disponible 24/7');
+}
+
+function cerrarSesion() {
+  if(confirm('¿Estás segura de que quieres cerrar sesión?')) {
+    alert('Sesión cerrada exitosamente');
+  }
+}
+
+function scrollToForm() {
+  document.querySelector('.agregar-producto-section').scrollIntoView({ 
+    behavior: 'smooth' 
+  });
+}
+</script>
+
+</body>
+</html>

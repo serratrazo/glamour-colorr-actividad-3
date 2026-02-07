@@ -1,0 +1,1129 @@
+/* =======================
+   ESTILOS GENERALES
+======================= */
+body {
+  font-family: 'Verdana', sans-serif;
+  background-color: #fff0f5;
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+body.dark {
+  background-color: #222;
+  color: #fff;
+}
+
+/* =======================
+   HEADER
+======================= */
+header {
+  background: linear-gradient(135deg, #c71585 0%, #8b008b 100%);
+  color: #fff;
+  text-align: center;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(199, 21, 133, 0.3);
+}
+
+.logo-cuadrado {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.logo-cuadrado:hover {
+  transform: scale(1.05) rotate(5deg);
+}
+
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.user-greeting {
+  color: #fff;
+  font-size: 16px;
+  background-color: rgba(255,255,255,0.2);
+  padding: 8px 15px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.user-greeting strong {
+  font-weight: bold;
+}
+
+.btn-cerrar-sesion {
+  background-color: rgba(255,255,255,0.9);
+  color: #c71585;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-cerrar-sesion:hover {
+  background-color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* =======================
+   LOGIN - DISEÑO ÚNICO
+======================= */
+#login {
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+  padding: 80px 20px;
+  min-height: 20vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-container {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 25px;
+  padding: 50px 40px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(199, 21, 133, 0.4);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(199, 21, 133, 0.1), transparent);
+  transform: rotate(45deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% { transform: rotate(45deg) translateY(-100%); }
+  100% { transform: rotate(45deg) translateY(100%); }
+}
+
+.login-container .logo {
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-container .logo span {
+  font-size: 70px;
+  display: inline-block;
+  background: linear-gradient(135deg, #c71585, #8b008b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 8px rgba(199, 21, 133, 0.3));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.login-container h1 {
+  margin: 20px 0 10px 0;
+  color: #c71585;
+  font-size: 36px;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.login-container p {
+  margin-bottom: 30px;
+  color: #8b008b;
+  font-size: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Botones Sociales Login */
+.login-container .buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-container .btn-secondary {
+  background: linear-gradient(135deg, #fff 0%, #f8f8f8 100%);
+  border: 2px solid #c71585;
+  padding: 14px 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #8b008b;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(199, 21, 133, 0.2);
+}
+
+.login-container .btn-secondary:hover {
+  background: linear-gradient(135deg, #c71585 0%, #8b008b 100%);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(199, 21, 133, 0.4);
+}
+
+/* Separador Login */
+.login-container .separador {
+  display: flex;
+  align-items: center;
+  margin: 30px 0;
+  color: #8b008b;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.login-container .separador::before,
+.login-container .separador::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #c71585, transparent);
+  margin: 0 15px;
+}
+
+/* Formulario Login */
+.login-container form {
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.login-container label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #8b008b;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.login-container input {
+  width: 100%;
+  font-size: 16px;
+  padding: 16px 20px;
+  border: 2px solid #f8bbd0;
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: #c71585;
+  box-shadow: 0 0 0 4px rgba(199, 21, 133, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Botón Principal Login */
+.login-container .btn-primary {
+  background: linear-gradient(135deg, #c71585 0%, #8b008b 100%);
+  color: #fff;
+  border: none;
+  padding: 16px 20px;
+  width: 100%;
+  margin-top: 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(199, 21, 133, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.login-container .btn-primary:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.login-container .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(199, 21, 133, 0.5);
+}
+
+/* Mensajes de Error Login */
+.login-container .error-mensaje {
+  color: #c71585;
+  font-weight: bold;
+  font-size: 13px;
+  margin-top: 8px;
+  display: none;
+  background-color: #fce4ec;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 4px solid #c71585;
+}
+
+.login-container .success-message {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  display: none;
+  animation: slideInDown 0.3s ease;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enlaces Login */
+.login-container .help-link {
+  display: block;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #8b008b;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.login-container .help-link:hover {
+  color: #c71585;
+  transform: translateX(5px);
+}
+
+/* =======================
+   BIBLIOTECA DE MAQUILLAJE - DISEÑO ÚNICO
+======================= */
+#biblioteca-maquillaje {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #fff0f5 0%, #fce4ec 100%);
+}
+
+.biblioteca-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.biblioteca-header h2 {
+  color: #c71585;
+  font-size: 42px;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(199, 21, 133, 0.2);
+  position: relative;
+  display: inline-block;
+}
+
+.biblioteca-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #c71585, transparent);
+  border-radius: 2px;
+}
+
+/* Formulario Agregar Producto - NUEVO DISEÑO */
+.agregar-producto-section {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe4e1 100%);
+  border: none;
+  border-radius: 30px;
+  padding: 40px;
+  margin-bottom: 50px;
+  box-shadow: 0 15px 40px rgba(199, 21, 133, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.agregar-producto-section::before {
+  content: '✨';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 50px;
+  opacity: 0.1;
+}
+
+.agregar-producto-section h3 {
+  color: #c71585;
+  margin-bottom: 35px;
+  font-size: 28px;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #8b008b;
+  margin-bottom: 10px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 16px 20px;
+  border: 2px solid #f8bbd0;
+  border-radius: 15px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  font-family: 'Verdana', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #c71585;
+  box-shadow: 0 0 0 4px rgba(199, 21, 133, 0.1);
+  transform: translateY(-2px);
+}
+
+.btn-agregar-producto {
+  background: linear-gradient(135deg, #c71585 0%, #8b008b 100%);
+  color: white;
+  border: none;
+  padding: 18px 40px;
+  border-radius: 15px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 25px rgba(199, 21, 133, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-agregar-producto::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-agregar-producto:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.btn-agregar-producto:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(199, 21, 133, 0.5);
+}
+
+/* Mensajes */
+.mensaje-exito,
+.mensaje-exito-agregar {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  border: none;
+  color: white;
+  padding: 16px 25px;
+  border-radius: 15px;
+  margin: 25px 0;
+  display: none;
+  animation: slideInRight 0.3s ease;
+  box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+  font-weight: bold;
+  text-align: center;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mensaje-exito.show,
+.mensaje-exito-agregar.show {
+  display: block;
+}
+
+/* Biblioteca de Productos */
+.biblioteca-productos {
+  margin-top: 50px;
+}
+
+.biblioteca-productos h3 {
+  color: #c71585;
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+/* Tarjeta de Producto - DISEÑO MEJORADO */
+.producto-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fce4ec 100%);
+  border: none;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(199, 21, 133, 0.2);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.producto-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #c71585, #8b008b);
+}
+
+.producto-card:hover {
+  transform: translateY(-10px) rotate(1deg);
+  box-shadow: 0 20px 50px rgba(199, 21, 133, 0.4);
+}
+
+.producto-card h4 {
+  color: #8b008b;
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.producto-marca {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: rgba(199, 21, 133, 0.05);
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.producto-estado {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.estado-sin-usar {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  color: #1565c0;
+  box-shadow: 0 4px 10px rgba(21, 101, 192, 0.2);
+}
+
+.estado-en-uso {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #e65100;
+  box-shadow: 0 4px 10px rgba(230, 81, 0, 0.2);
+}
+
+.estado-terminado {
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  color: #6a1b9a;
+  box-shadow: 0 4px 10px rgba(106, 27, 154, 0.2);
+}
+
+.producto-calificacion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0;
+  font-weight: bold;
+  color: #8b008b;
+  font-size: 18px;
+  background: linear-gradient(135deg, #fff 0%, #fce4ec 100%);
+  padding: 10px 15px;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.btn-eliminar-producto {
+  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  box-shadow: 0 6px 15px rgba(214, 48, 49, 0.3);
+}
+
+.btn-eliminar-producto:hover {
+  background: linear-gradient(135deg, #d63031 0%, #c92a2a 100%);
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(214, 48, 49, 0.5);
+}
+
+/* Botón Agregar Nuevo */
+.agregar-nuevo-section {
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8bbd0 100%);
+  border: 3px dashed #c71585;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.agregar-nuevo-section:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(199, 21, 133, 0.2);
+}
+
+.btn-agregar-nuevo {
+  background: linear-gradient(135deg, #c71585 0%, #8b008b 100%);
+  color: white;
+  border: none;
+  padding: 16px 35px;
+  border-radius: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 20px rgba(199, 21, 133, 0.3);
+}
+
+.btn-agregar-nuevo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(199, 21, 133, 0.5);
+}
+
+/* =======================
+   PROYECTOS
+======================= */
+#proyectos {
+  padding: 40px;
+  text-align: center;
+}
+
+#proyectos h2 {
+  color: #c71585;
+}
+
+.titulo-morado {
+  color: #8b008b;
+}
+
+.link-morado {
+  color: #8b008b;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.link-morado:hover {
+  text-decoration: underline;
+  color: #a020f0;
+}
+
+#proyectos article {
+  background-color: #ffe4e1;
+  border: 2px solid #c71585;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  box-shadow: 0 4px 10px rgba(199, 21, 133, 0.2);
+}
+
+#proyectos img {
+  width: 150px;
+  border-radius: 8px;
+  margin: 10px 0;
+  border: 2px solid #c71585;
+  box-shadow: 0 4px 10px rgba(199, 21, 133, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+#proyectos img:hover {
+  transform: scale(1.08) translateY(-6px);
+  box-shadow: 0 8px 20px rgba(199, 21, 133, 0.5);
+}
+
+/* =======================
+   PRODUCTOS
+======================= */
+#productos {
+  background-color: #ffe4e1;
+  border: 2px solid #c71585;
+  border-radius: 12px;
+  padding: 30px;
+  margin: 40px auto;
+  max-width: 600px;
+  box-shadow: 0 4px 10px rgba(199, 21, 133, 0.2);
+  text-align: center;
+}
+
+#productos h2 {
+  color: #c71585;
+  margin-bottom: 20px;
+}
+
+#productos input,
+#productos select {
+  width: 80%;
+  font-size: 18px;
+  padding: 12px 14px;
+  margin: 10px auto;
+  border: 2px solid #c71585;
+  border-radius: 8px;
+  display: block;
+}
+
+#productos select option {
+  font-size: 16px;
+  padding: 10px 12px;
+}
+
+#productos button {
+  padding: 10px 15px;
+  background-color: #c71585;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 8px;
+}
+
+#productos button:hover {
+  background-color: #8b008b;
+}
+
+.error-mensaje {
+  color: #c71585;
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+#contador {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #8b008b;
+}
+
+#listaProductos {
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+#listaProductos li {
+  background: #fff;
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid #c71585;
+  box-shadow: 0 4px 8px rgba(199, 21, 133, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#listaProductos li span {
+  font-weight: bold;
+  color: #8b008b;
+  font-size: 18px;
+}
+
+/* Botones de acción */
+.acciones button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.acciones button:hover {
+  transform: scale(1.2);
+}
+
+/* =======================
+   CONTACTO
+======================= */
+#contacto {
+  background-color: #ffe4e1;
+  border: 2px solid #c71585;
+  border-radius: 12px;
+  padding: 30px;
+  margin: 40px auto;
+  max-width: 600px;
+  box-shadow: 0 4px 10px rgba(199, 21, 133, 0.2);
+}
+
+#contacto h2 {
+  color: #c71585;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#contacto label {
+  font-weight: bold;
+  color: #8b008b;
+  margin-top: 10px;
+  display: block;
+}
+
+#contacto input,
+#contacto textarea {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px;
+  margin: 8px 0;
+  border: 2px solid #c71585;
+  border-radius: 8px;
+}
+
+.error-grande {
+  display: none;
+  background-color: #ff69b4;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+input:invalid + .error-grande,
+textarea:invalid + .error-grande {
+  display: block;
+}
+
+input:invalid,
+textarea:invalid {
+  outline: none;
+  box-shadow: none;
+}
+
+#contacto button {
+  padding: 10px 15px;
+  background-color: #c71585;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+#contacto button:hover {
+  background-color: #8b008b;
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer {
+  background: linear-gradient(135deg, #c71585 0%, #8b008b 100%);
+  color: #fff;
+  text-align: center;
+  padding: 30px;
+  box-shadow: 0 -4px 20px rgba(199, 21, 133, 0.3);
+}
+
+footer ul {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 0;
+}
+
+footer li {
+  list-style: none;
+}
+
+footer img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+footer img:hover {
+  transform: scale(1.2) rotate(360deg);
+}
+
+/* =======================
+   MODO OSCURO
+======================= */
+body.dark header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+body.dark #contacto,
+body.dark #proyectos,
+body.dark #productos {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #888;
+}
+
+body.dark #biblioteca-maquillaje {
+  background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%);
+  color: #fff;
+}
+
+body.dark .agregar-producto-section {
+  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  border: 1px solid #888;
+}
+
+body.dark .agregar-producto-section h3 {
+  color: #ff69b4;
+}
+
+body.dark .form-group label {
+  color: #ff69b4;
+}
+
+body.dark .form-group input,
+body.dark .form-group select {
+  background-color: #444;
+  color: #fff;
+  border: 1px solid #888;
+}
+
+body.dark .producto-card {
+  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  border: 1px solid #888;
+}
+
+body.dark .producto-card h4 {
+  color: #ff69b4;
+}
+
+body.dark .producto-marca {
+  color: #ccc;
+  background-color: rgba(255, 105, 180, 0.1);
+}
+
+body.dark .biblioteca-productos h3 {
+  color: #ff69b4;
+}
+
+body.dark .agregar-nuevo-section {
+  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  border-color: #888;
+}
+
+body.dark .btn-cerrar-sesion {
+  background-color: rgba(255,255,255,0.9);
+  color: #1a1a1a;
+}
+
+body.dark .btn-cerrar-sesion:hover {
+  background-color: #fff;
+}
+
+body.dark #login {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+body.dark .login-container {
+  background: rgba(45, 45, 45, 0.95);
+}
+
+body.dark .login-container h1 {
+  color: #ff69b4;
+}
+
+body.dark .login-container input {
+  background-color: #3a3a3a;
+  color: #fff;
+  border-color: #555;
+}
+
+body.dark li {
+  background: #444;
+  border: 1px solid #888;
+}
+
+body.dark button {
+  background-color: #555;
+}
+
+body.dark button:hover {
+  background-color: #777;
+}
+
+body.dark .error-mensaje,
+body.dark .error-grande {
+  background-color: transparent;
+  color: #ff6b6b;
+}
+
+body.dark #proyectos img {
+  border: 2px solid #ff6b6b;
+  box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+}
+
+/* =======================
+   TOAST
+======================= */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, #c71585 0%, #8b008b 100%);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(199, 21, 133, 0.4);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  font-weight: bold;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .productos-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .login-container .buttons {
+    grid-template-columns: 1fr;
+  }
+  
+  .biblioteca-header h2 {
+    font-size: 32px;
+  }
+  
+  .agregar-producto-section h3 {
+    font-size: 22px;
+  }
+}
